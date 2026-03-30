@@ -47,12 +47,12 @@ def main():
 
     acked = set()  # set of seqnums that have been ACKed
 
-    # --- Phase 1: Send all data packets ---
+    # Phase 1: Send all data packets 
     for pkt in packets:
         send_sock.sendto(pkt.encode(), (emulator_host, emulator_port))
         seqnum_log.write("{}\n".format(pkt.seqnum))
 
-    # --- Phase 2: Wait for ACKs, retransmit on timeout ---
+    # Phase 2: Wait for ACKs, retransmit on timeout 
     timer_start = time.time()
 
     while len(acked) < num_packets:
@@ -83,7 +83,7 @@ def main():
                     seqnum_log.write("{}\n".format(pkt.seqnum))
             timer_start = time.time()
 
-    # --- Phase 3: EOT handshake ---
+    # Phase 3: EOT handshake 
     eot_pkt = Packet(2, eot_seqnum, 0, "")
     send_sock.sendto(eot_pkt.encode(), (emulator_host, emulator_port))
     seqnum_log.write("{}\n".format(eot_seqnum))
