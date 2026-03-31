@@ -13,7 +13,7 @@ A reliable data transfer protocol over unreliable networks. Handles packet loss,
 ### Sender
 
 ```
-./sender.py <emulator_host> <emulator_port> <sender_ack_port> <timeout_ms> <input_file>
+./sender <emulator_host> <emulator_port> <sender_ack_port> <timeout_ms> <input_file>
 ```
 
 | Parameter | Description |
@@ -29,7 +29,7 @@ A reliable data transfer protocol over unreliable networks. Handles packet loss,
 ### Receiver
 
 ```
-./receiver.py <emulator_host> <emulator_ack_port> <receiver_data_port> <output_file>
+./receiver <emulator_host> <emulator_ack_port> <receiver_data_port> <output_file>
 ```
 
 | Parameter | Description |
@@ -52,6 +52,7 @@ A reliable data transfer protocol over unreliable networks. Handles packet loss,
 
 # Terminal 3 (sender): host3
 ./sender host1 9991 9992 50 input.txt
+
 ```
 
 Start in order: emulator, receiver, sender.
